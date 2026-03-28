@@ -1,0 +1,37 @@
+- name: Verify
+  hosts: all
+  gather_facts: false
+
+  tasks:
+
+    - name: Check vector binary exists
+      shell: which vector
+      register: vector_path
+      changed_when: false
+      failed_when: false
+
+    - name: Assert vector installed
+      assert:
+        that:
+          - vector_path.rc == 0
+
+    - name: Check config exists
+      stat:
+        path: /etc/vector/vector.toml
+      register: vector_config
+
+    - name: Assert config exists
+      assert:
+        that:
+          - vector_config.stat.exists
+
+    - name: Check vector process
+      shell: pgrep vector
+      register: vector_process
+      changed_when: false
+      failed_when: false
+
+    - name: Assert vector running
+      assert:
+        that:
+          - vector_process.rc == 0

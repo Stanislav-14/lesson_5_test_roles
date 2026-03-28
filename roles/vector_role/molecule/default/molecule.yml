@@ -1,0 +1,61 @@
+---
+dependency:
+  name: galaxy
+  options:
+    requirements-file: requirements.yml
+
+driver:
+  name: docker
+
+platforms:
+  - name: oraclelinux
+    image: oraclelinux:8
+    privileged: true
+  - name: ubuntu
+    image: ubuntu:latest
+    privileged: true
+provisioner:
+  name: ansible
+  playbooks:
+    converge: converge.yml
+
+
+verifier:
+  name: ansible
+
+scenario:
+  name: default
+
+  
+# ansible:
+#   cfg:
+#     defaults:
+#       host_key_checking: false
+#       verbosity: 1
+#     ssh_connection:
+#       pipelining: true
+#   env:
+#     ANSIBLE_FORCE_COLOR: "1"
+#     ANSIBLE_LOAD_CALLBACK_PLUGINS: "1"
+
+  
+
+#   playbooks:
+#     converge: converge.yml
+
+
+# scenario:
+#   name: default
+#   test_sequence:
+#     - dependency
+#     - cleanup
+#     - destroy
+#     - syntax
+#     - create
+#     - prepare
+#     - converge
+#     - idempotence
+#     - side_effect
+#     - verify
+#     - cleanup
+#     - destroy

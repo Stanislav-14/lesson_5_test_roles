@@ -1,0 +1,7 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: false # Disable if your role does not rely on facts
+  roles:
+    - role: ../../
